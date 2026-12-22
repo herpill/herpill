@@ -1,0 +1,796 @@
+text,label,split,kind
+combined oral contraceptive,coc,train,correct
+ethinylestradiol progestin,coc,train,correct
+birth control pill,coc,train,correct
+combined pill,coc,train,correct
+ethinylestradiol,coc,train,correct
+yasmin,coc,train,correct
+yarina,coc,train,correct
+regulon,coc,train,correct
+rigevidon,coc,train,correct
+microgynon,coc,train,correct
+ярина,coc,train,correct
+регулон,coc,train,correct
+ригевидон,coc,train,correct
+этинилэстрадиол,coc,train,correct
+amoxicillin,amoxicillin,train,correct
+amoxil,amoxicillin,train,correct
+flemoxin solutab,amoxicillin,train,correct
+ospamox,amoxicillin,train,correct
+amoxicillin trihydrate,amoxicillin,train,correct
+амоксициллин,amoxicillin,train,correct
+флемоксин солютаб,amoxicillin,train,correct
+оспамокс,amoxicillin,train,correct
+sertraline,sertraline,train,correct
+zoloft,sertraline,train,correct
+lustral,sertraline,train,correct
+asentra,sertraline,train,correct
+stimuloton,sertraline,train,correct
+sertraline hydrochloride,sertraline,train,correct
+сертралин,sertraline,train,correct
+золофт,sertraline,train,correct
+асентра,sertraline,train,correct
+стимулотон,sertraline,train,correct
+rifampin,rifampin,train,correct
+rifampicin,rifampin,train,correct
+rifadin,rifampin,train,correct
+rimactane,rifampin,train,correct
+рифампицин,rifampin,train,correct
+рифадин,rifampin,train,correct
+st johns wort,st-johns-wort,train,correct
+hypericum perforatum,st-johns-wort,train,correct
+hypericum,st-johns-wort,train,correct
+saint johns wort,st-johns-wort,train,correct
+negrustin,st-johns-wort,train,correct
+deprim,st-johns-wort,train,correct
+зверобой,st-johns-wort,train,correct
+негрустин,st-johns-wort,train,correct
+деприм,st-johns-wort,train,correct
+zolpidem,zolpidem,train,correct
+ambien,zolpidem,train,correct
+ambien cr,zolpidem,train,correct
+stilnox,zolpidem,train,correct
+sanval,zolpidem,train,correct
+zolpidem tartrate,zolpidem,train,correct
+золпидем,zolpidem,train,correct
+санвал,zolpidem,train,correct
+comined  oral contraceptvie,coc,train,misspelled
+combined oral contracepive,coc,test,misspelled
+cornbined ora contracepfive,coc,validation,misspelled
+commbined oral contraceptive,coc,test,misspelled
+combined oral conttraceptive,coc,validation,misspelled
+combined oral  contraceptive,coc,train,misspelled
+combined oral contraceptiie,coc,test,misspelled
+combinde  oralc ontraceptive,coc,train,misspelled
+cornbined oral contraceptive,coc,train,misspelled
+ethinylestradiol prrgostin,coc,test,misspelled
+ethinylestradiol progeestin,coc,train,misspelled
+ethhinylestradiol progestin,coc,validation,misspelled
+ethinlyestradilo progestin,coc,train,misspelled
+ethinyelstradiol progetin,coc,train,misspelled
+ethinylestradiol pproggestin,coc,test,misspelled
+ethinylsetradiol progestin,coc,validation,misspelled
+ethinylstradiol progestin,coc,train,misspelled
+ethhinylestraidol progestin,coc,train,misspelled
+birth control pil1,coc,validation,misspelled
+birth controol pill,coc,train,misspelled
+bithh control pill,coc,validation,misspelled
+birth contro1 pill,coc,train,misspelled
+birth control pil,coc,train,misspelled
+birhf cotnrol pill,coc,train,misspelled
+ibrth control pill,coc,train,misspelled
+birht control pi1l,coc,test,misspelled
+birt hcontrol pill,coc,test,misspelled
+comlned pill,coc,train,misspelled
+c0mbined pill,coc,validation,misspelled
+combined pil1,coc,train,misspelled
+cornbined pill,coc,train,misspelled
+cobmineed pill,coc,train,misspelled
+combinde pilll,coc,train,misspelled
+coombined pill,coc,train,misspelled
+cmobined pill,coc,train,misspelled
+combined ppill,coc,train,misspelled
+ethinylestradio1l,coc,test,misspelled
+ethnylestradiol,coc,train,misspelled
+ethinylestrad0l,coc,train,misspelled
+ethnylsetradol,coc,train,misspelled
+ethinyllestradiol,coc,test,misspelled
+ethinylestradiiool,coc,validation,misspelled
+ethnylestrodil,coc,train,misspelled
+ethinyleestradiol,coc,validation,misspelled
+ethiny1estradio1,coc,validation,misspelled
+yaaasmin,coc,train,misspelled
+yasmln,coc,train,misspelled
+ysmln,coc,test,misspelled
+yyyasmin,coc,validation,misspelled
+yosmin,coc,validation,misspelled
+yassmin,coc,test,misspelled
+yamin,coc,validation,misspelled
+yosmn,coc,train,misspelled
+yysamin,coc,test,misspelled
+yrain,coc,validation,misspelled
+yairna,coc,validation,misspelled
+arian,coc,train,misspelled
+ayrina,coc,train,misspelled
+yarino,coc,test,misspelled
+ario,coc,test,misspelled
+oyrina,coc,validation,misspelled
+yariina,coc,test,misspelled
+yarrina,coc,train,misspelled
+regulonn,coc,train,misspelled
+rregu1on,coc,train,misspelled
+rcgullonn,coc,train,misspelled
+rcgulon,coc,validation,misspelled
+rcuglo,coc,train,misspelled
+regvlon,coc,test,misspelled
+eguulon,coc,train,misspelled
+reuoln,coc,validation,misspelled
+regvon,coc,validation,misspelled
+rigvelon,coc,train,misspelled
+rgievidon,coc,train,misspelled
+rigevidonn,coc,test,misspelled
+rigevido,coc,train,misspelled
+rigevvldon,coc,train,misspelled
+rigcvld0n,coc,validation,misspelled
+rievldon,coc,train,misspelled
+rigvvedon,coc,validation,misspelled
+igevidon,coc,train,misspelled
+mirogynon,coc,train,misspelled
+microgyynon,coc,train,misspelled
+microgyn0n,coc,train,misspelled
+microgynoon,coc,train,misspelled
+microgynnon,coc,train,misspelled
+microgyonn,coc,train,misspelled
+micr0gynon,coc,train,misspelled
+micorgyon,coc,train,misspelled
+micro0gynon,coc,train,misspelled
+яраи,coc,test,misspelled
+яринна,coc,validation,misspelled
+яриннна,coc,train,misspelled
+рин,coc,train,misspelled
+ряиннна,coc,train,misspelled
+яриниа,coc,test,misspelled
+яриа,coc,train,misspelled
+риин,coc,train,misspelled
+яррина,coc,train,misspelled
+ргеуон,coc,train,misspelled
+регулоон,coc,train,misspelled
+ргеулонн,coc,validation,misspelled
+регулно,coc,train,misspelled
+реупон,coc,test,misspelled
+регул00н,coc,validation,misspelled
+ргегуолн,coc,train,misspelled
+регупон,coc,train,misspelled
+реглуон,coc,test,misspelled
+ригевид0нн,coc,train,misspelled
+игевиидон,coc,validation,misspelled
+ригвендон,coc,train,misspelled
+ригевдион,coc,train,misspelled
+ригивдно,coc,train,misspelled
+рнггвеидон,coc,train,misspelled
+ригевидно,coc,test,misspelled
+ригиедон,coc,validation,misspelled
+ригевиидон,coc,validation,misspelled
+этинилэстрадил,coc,train,misspelled
+этиннллэстрадиол,coc,train,misspelled
+этиннлэстрадиол,coc,train,misspelled
+этинилэтрдиол,coc,train,misspelled
+этннилэстрадиол,coc,train,misspelled
+эттннилэстрадиол,coc,train,misspelled
+этинилэстраднол,coc,validation,misspelled
+этиннлэстадиол,coc,train,misspelled
+этинилэстрааиоол,coc,train,misspelled
+ammoxlcillin,amoxicillin,train,misspelled
+amoxicillinn,amoxicillin,train,misspelled
+arnooxicillin,amoxicillin,train,misspelled
+aamxicillin,amoxicillin,test,misspelled
+amoxlcillln,amoxicillin,train,misspelled
+amoxicll1in,amoxicillin,test,misspelled
+amoxicilln,amoxicillin,test,misspelled
+amoxcillin,amoxicillin,train,misspelled
+ma0xicilln,amoxicillin,train,misspelled
+amxoicilli,amoxicillin,train,misspelled
+oomxciillin,amoxicillin,test,misspelled
+amoxiclllin,amoxicillin,test,misspelled
+amoxicllin,amoxicillin,train,misspelled
+amoxicillln,amoxicillin,train,misspelled
+amoixcillin,amoxicillin,test,misspelled
+axoici1lin,amoxicillin,train,misspelled
+amoxlcilliinn,amoxicillin,validation,misspelled
+amoxicil1in,amoxicillin,train,misspelled
+amoxxil,amoxicillin,train,misspelled
+amoxxiil,amoxicillin,train,misspelled
+am0xii,amoxicillin,test,misspelled
+maoxli,amoxicillin,train,misspelled
+arn0xll,amoxicillin,test,misspelled
+am0ixl,amoxicillin,train,misspelled
+amooxiil,amoxicillin,train,misspelled
+maoxxi1,amoxicillin,test,misspelled
+amoxll,amoxicillin,test,misspelled
+flemoxin soltba,amoxicillin,validation,misspelled
+f1emoxin soltuab,amoxicillin,train,misspelled
+flemoxi nsolutab,amoxicillin,train,misspelled
+flcmoxin solutab,amoxicillin,validation,misspelled
+flernoxin solutab,amoxicillin,train,misspelled
+flemoxin olutab,amoxicillin,validation,misspelled
+flemoxin slutab,amoxicillin,train,misspelled
+flemoxin soulttab,amoxicillin,train,misspelled
+flemoxin solufab,amoxicillin,train,misspelled
+osaomx,amoxicillin,train,misspelled
+ospamrnox,amoxicillin,train,misspelled
+ospamx0,amoxicillin,test,misspelled
+oospam0x,amoxicillin,train,misspelled
+ospaoxm,amoxicillin,train,misspelled
+0spamo,amoxicillin,train,misspelled
+ospam0xx,amoxicillin,validation,misspelled
+osspaamox,amoxicillin,test,misspelled
+spomox,amoxicillin,train,misspelled
+amoxicil1iln trihydrate,amoxicillin,train,misspelled
+amoxicillin trhydrate,amoxicillin,train,misspelled
+amoxici1lin trihydrate,amoxicillin,train,misspelled
+amoxicil1intihydrate,amoxicillin,test,misspelled
+amoxicillin trhiydrate,amoxicillin,train,misspelled
+amoxicillin trihydract,amoxicillin,train,misspelled
+amoxicillin trihydratee,amoxicillin,train,misspelled
+omoxicillin trihyrdate,amoxicillin,train,misspelled
+amoxicilin trihydratc,amoxicillin,train,misspelled
+амоксициллинн,amoxicillin,train,misspelled
+амоксицнллн,amoxicillin,test,misspelled
+амокицциллин,amoxicillin,train,misspelled
+амоксцииллин,amoxicillin,train,misspelled
+амокснциллни,amoxicillin,train,misspelled
+амосицилин,amoxicillin,train,misspelled
+моксицциллин,amoxicillin,validation,misspelled
+амоксицилллин,amoxicillin,train,misspelled
+амоккссициллнн,amoxicillin,train,misspelled
+флемоксин олютаб,amoxicillin,train,misspelled
+флемокси солютаб,amoxicillin,test,misspelled
+флемоксин с0лютаб,amoxicillin,train,misspelled
+фпемокснн солютаб,amoxicillin,validation,misspelled
+лемоксин солюаб,amoxicillin,train,misspelled
+флмеоксин солюаб,amoxicillin,train,misspelled
+флемскин с0лютаб,amoxicillin,train,misspelled
+флемоксин солтаб,amoxicillin,test,misspelled
+флемоксин солюттаб,amoxicillin,validation,misspelled
+опамок,amoxicillin,train,misspelled
+оспамос,amoxicillin,train,misspelled
+оспамок,amoxicillin,train,misspelled
+сопам0кс,amoxicillin,train,misspelled
+оспааомкс,amoxicillin,validation,misspelled
+опсамоксс,amoxicillin,validation,misspelled
+0псаокс,amoxicillin,train,misspelled
+осспаокс,amoxicillin,train,misspelled
+0памос,amoxicillin,train,misspelled
+sertralin,sertraline,test,misspelled
+sretral1ne,sertraline,train,misspelled
+serfrailne,sertraline,train,misspelled
+sertroline,sertraline,test,misspelled
+ssertralien,sertraline,test,misspelled
+ssertralin,sertraline,train,misspelled
+sertrtaline,sertraline,train,misspelled
+srtraline,sertraline,validation,misspelled
+scrfralien,sertraline,train,misspelled
+sertraine,sertraline,validation,misspelled
+sertralnie,sertraline,train,misspelled
+sertra1ine,sertraline,test,misspelled
+sertraile,sertraline,train,misspelled
+scrtraaaline,sertraline,validation,misspelled
+scrtrlainne,sertraline,validation,misspelled
+seerrrtraline,sertraline,test,misspelled
+sertralinee,sertraline,validation,misspelled
+seertra1inc,sertraline,train,misspelled
+zol0ft,sertraline,train,misspelled
+zo0lt,sertraline,validation,misspelled
+zo1oft,sertraline,train,misspelled
+olfot,sertraline,test,misspelled
+zolof,sertraline,train,misspelled
+zo1offt,sertraline,validation,misspelled
+zolofft,sertraline,validation,misspelled
+zooft,sertraline,train,misspelled
+zzoloftf,sertraline,validation,misspelled
+vlstral,sertraline,train,misspelled
+lusrtall,sertraline,validation,misspelled
+1ustraal,sertraline,train,misspelled
+lvstral,sertraline,train,misspelled
+ulstrla,sertraline,validation,misspelled
+lustrol,sertraline,train,misspelled
+luurtal,sertraline,validation,misspelled
+luustra1,sertraline,test,misspelled
+lstral,sertraline,validation,misspelled
+ascenntra,sertraline,validation,misspelled
+asetnra,sertraline,train,misspelled
+asenfrro,sertraline,test,misspelled
+asenttra,sertraline,train,misspelled
+asentroo,sertraline,train,misspelled
+asenfro,sertraline,test,misspelled
+asesntra,sertraline,train,misspelled
+asenro,sertraline,train,misspelled
+asntra,sertraline,train,misspelled
+stimulton,sertraline,validation,misspelled
+stirnulotno,sertraline,validation,misspelled
+stimulloton,sertraline,train,misspelled
+stimuoton,sertraline,test,misspelled
+stmu1loton,sertraline,train,misspelled
+tlmulofon,sertraline,train,misspelled
+stimuuloton,sertraline,validation,misspelled
+stimulot0n,sertraline,train,misspelled
+stirnuloton,sertraline,validation,misspelled
+sertraline hyrochloirde,sertraline,validation,misspelled
+sertraline hydroch1oride,sertraline,test,misspelled
+sertraline hydrochlorde,sertraline,train,misspelled
+sertraline ydrochloride,sertraline,validation,misspelled
+sertraline hydrchlorlde,sertraline,train,misspelled
+sertralie hdrochloride,sertraline,train,misspelled
+sertralne hydrochlroide,sertraline,train,misspelled
+sretraline hydrochloride,sertraline,train,misspelled
+sertraline  hydrochlorldc,sertraline,train,misspelled
+ссеррталин,sertraline,test,misspelled
+сертрлаин,sertraline,train,misspelled
+сертраалнн,sertraline,test,misspelled
+сертралнн,sertraline,test,misspelled
+сертраин,sertraline,train,misspelled
+сертарлин,sertraline,validation,misspelled
+сретралин,sertraline,train,misspelled
+сертарллнн,sertraline,test,misspelled
+сертрали,sertraline,validation,misspelled
+з0лофт,sertraline,train,misspelled
+зфлт,sertraline,test,misspelled
+эол0фт,sertraline,train,misspelled
+эопофт,sertraline,train,misspelled
+золотф,sertraline,test,misspelled
+золфт,sertraline,train,misspelled
+золофтт,sertraline,test,misspelled
+золот,sertraline,train,misspelled
+з0пофт,sertraline,train,misspelled
+асентр,sertraline,train,misspelled
+асеенрта,sertraline,train,misspelled
+аеентра,sertraline,train,misspelled
+саентра,sertraline,validation,misspelled
+аасентра,sertraline,train,misspelled
+асента,sertraline,test,misspelled
+асенрта,sertraline,test,misspelled
+асентраа,sertraline,test,misspelled
+асенра,sertraline,train,misspelled
+стмиулотн0,sertraline,train,misspelled
+стимулотоон,sertraline,train,misspelled
+стнмулотонн,sertraline,train,misspelled
+тмулоотон,sertraline,train,misspelled
+стимул0тно,sertraline,train,misspelled
+сстимулотон,sertraline,train,misspelled
+стимул0ттон,sertraline,test,misspelled
+стимуолтонн,sertraline,test,misspelled
+стмиупот0н,sertraline,train,misspelled
+rifamppin,rifampin,train,misspelled
+ifarnpin,rifampin,test,misspelled
+rifompinn,rifampin,train,misspelled
+ifompin,rifampin,train,misspelled
+ifammpin,rifampin,train,misspelled
+rifamin,rifampin,validation,misspelled
+rifmapin,rifampin,train,misspelled
+rif0pin,rifampin,train,misspelled
+rlifampin,rifampin,train,misspelled
+rifampinnn,rifampin,train,misspelled
+rifarnpin,rifampin,test,misspelled
+irfarnpin,rifampin,train,misspelled
+rlfapin,rifampin,train,misspelled
+rifmpin,rifampin,test,misspelled
+rifampiin,rifampin,train,misspelled
+rfmin,rifampin,train,misspelled
+rifomppi,rifampin,train,misspelled
+rifranpiicin,rifampin,train,misspelled
+rifommpicin,rifampin,train,misspelled
+rifampiinc,rifampin,train,misspelled
+rlfampicln,rifampin,validation,misspelled
+rifappicin,rifampin,train,misspelled
+rfiampiicn,rifampin,test,misspelled
+rifornpiccin,rifampin,test,misspelled
+rlfammpiciin,rifampin,train,misspelled
+rifmpicin,rifampin,validation,misspelled
+rifadain,rifampin,validation,misspelled
+rifadn,rifampin,validation,misspelled
+rifain,rifampin,train,misspelled
+rifaadin,rifampin,train,misspelled
+fiadin,rifampin,train,misspelled
+irfadin,rifampin,validation,misspelled
+rifodin,rifampin,train,misspelled
+rfifadin,rifampin,validation,misspelled
+rifadln,rifampin,validation,misspelled
+rimacone,rifampin,train,misspelled
+rilmactane,rifampin,test,misspelled
+rimcfane,rifampin,train,misspelled
+rimactaen,rifampin,validation,misspelled
+irmactane,rifampin,test,misspelled
+imacttaen,rifampin,validation,misspelled
+rimactone,rifampin,test,misspelled
+rimaaatne,rifampin,test,misspelled
+rimactanne,rifampin,validation,misspelled
+рифампицн,rifampin,train,misspelled
+рифампици,rifampin,train,misspelled
+рифампицнн,rifampin,validation,misspelled
+риафмпицин,rifampin,validation,misspelled
+рифампин,rifampin,test,misspelled
+рифампиинн,rifampin,validation,misspelled
+ррифапиицн,rifampin,train,misspelled
+рфампиицн,rifampin,test,misspelled
+рнфампицин,rifampin,train,misspelled
+рифдин,rifampin,train,misspelled
+рифадни,rifampin,train,misspelled
+рнфадин,rifampin,train,misspelled
+рифддин,rifampin,validation,misspelled
+рифааднн,rifampin,train,misspelled
+рифдаин,rifampin,validation,misspelled
+риффадин,rifampin,train,misspelled
+рифаи,rifampin,train,misspelled
+рфадин,rifampin,train,misspelled
+st ojhns worf,st-johns-wort,train,misspelled
+st johsn wort,st-johns-wort,validation,misspelled
+st johns wwort,st-johns-wort,train,misspelled
+ts johns w0rt,st-johns-wort,train,misspelled
+st johns w0rf,st-johns-wort,validation,misspelled
+stj ohnns wort,st-johns-wort,validation,misspelled
+st joohnss wortt,st-johns-wort,test,misspelled
+st joohnns  wort,st-johns-wort,train,misspelled
+st john swrt,st-johns-wort,validation,misspelled
+hypericum eprforrattum,st-johns-wort,train,misspelled
+hypericcum perforatum,st-johns-wort,test,misspelled
+hypcricvm perforatum,st-johns-wort,train,misspelled
+hypericum perforautm,st-johns-wort,validation,misspelled
+hypericu mperforotum,st-johns-wort,validation,misspelled
+hypcricum pperforatum,st-johns-wort,train,misspelled
+hypeicum perforatum,st-johns-wort,test,misspelled
+hypericum perforafvm,st-johns-wort,test,misspelled
+hyperricum  perforatum,st-johns-wort,validation,misspelled
+hyperiicuum,st-johns-wort,validation,misspelled
+hypericurn,st-johns-wort,train,misspelled
+hypericu,st-johns-wort,train,misspelled
+periicum,st-johns-wort,validation,misspelled
+hyricum,st-johns-wort,train,misspelled
+hypercurn,st-johns-wort,test,misspelled
+hyperium,st-johns-wort,train,misspelled
+hypericcum,st-johns-wort,train,misspelled
+hypeericum,st-johns-wort,validation,misspelled
+sont johns wort,st-johns-wort,validation,misspelled
+saint johns wor,st-johns-wort,train,misspelled
+ssoint johns owrt,st-johns-wort,test,misspelled
+saaint johns wort,st-johns-wort,validation,misspelled
+saint jons wor,st-johns-wort,train,misspelled
+saaint johs wort,st-johns-wort,test,misspelled
+sainf johns wort,st-johns-wort,train,misspelled
+saint johnns wort,st-johns-wort,train,misspelled
+saint j0hns wort,st-johns-wort,test,misspelled
+engrusitn,st-johns-wort,train,misspelled
+negrustiin,st-johns-wort,train,misspelled
+negrusttin,st-johns-wort,train,misspelled
+negruustin,st-johns-wort,train,misspelled
+ngrussttin,st-johns-wort,train,misspelled
+ngruitn,st-johns-wort,train,misspelled
+negrstni,st-johns-wort,train,misspelled
+neegrustin,st-johns-wort,train,misspelled
+negrustln,st-johns-wort,train,misspelled
+deprirn,st-johns-wort,test,misspelled
+deprlm,st-johns-wort,train,misspelled
+dperim,st-johns-wort,validation,misspelled
+dprim,st-johns-wort,test,misspelled
+depirm,st-johns-wort,train,misspelled
+edprim,st-johns-wort,train,misspelled
+dcprlm,st-johns-wort,test,misspelled
+depim,st-johns-wort,test,misspelled
+derim,st-johns-wort,test,misspelled
+звербоой,st-johns-wort,validation,misspelled
+зверобобй,st-johns-wort,test,misspelled
+звеорбой,st-johns-wort,train,misspelled
+звер0ой,st-johns-wort,test,misspelled
+эверобой,st-johns-wort,train,misspelled
+звербой,st-johns-wort,train,misspelled
+звероообойй,st-johns-wort,validation,misspelled
+звероб0й,st-johns-wort,train,misspelled
+взероб0й,st-johns-wort,validation,misspelled
+егрустн,st-johns-wort,validation,misspelled
+негрустнн,st-johns-wort,validation,misspelled
+негрутин,st-johns-wort,train,misspelled
+неегрусин,st-johns-wort,validation,misspelled
+негрсутиин,st-johns-wort,train,misspelled
+негрустн,st-johns-wort,validation,misspelled
+герустин,st-johns-wort,test,misspelled
+неггрустииин,st-johns-wort,train,misspelled
+негрустиин,st-johns-wort,train,misspelled
+депримм,st-johns-wort,train,misspelled
+дерим,st-johns-wort,train,misspelled
+дпеерим,st-johns-wort,train,misspelled
+едприм,st-johns-wort,train,misspelled
+депрнм,st-johns-wort,train,misspelled
+едприим,st-johns-wort,validation,misspelled
+ддепрнм,st-johns-wort,validation,misspelled
+ддприм,st-johns-wort,validation,misspelled
+депприм,st-johns-wort,test,misspelled
+zop1iidem,zolpidem,validation,misspelled
+0zlpidem,zolpidem,validation,misspelled
+zolpidern,zolpidem,train,misspelled
+z0lpidem,zolpidem,test,misspelled
+zolipdem,zolpidem,train,misspelled
+zolpiidem,zolpidem,train,misspelled
+zolpiidcm,zolpidem,test,misspelled
+zl0pidem,zolpidem,train,misspelled
+zolpidm,zolpidem,test,misspelled
+zolppidem,zolpidem,train,misspelled
+zollpideem,zolpidem,validation,misspelled
+zoplldem,zolpidem,validation,misspelled
+zoolpdiem,zolpidem,test,misspelled
+ozllpidem,zolpidem,train,misspelled
+zoplidem,zolpidem,train,misspelled
+zolpidcm,zolpidem,train,misspelled
+zolpldem,zolpidem,test,misspelled
+zolpie,zolpidem,test,misspelled
+ombiien,zolpidem,validation,misspelled
+arbnien,zolpidem,validation,misspelled
+ambieen,zolpidem,train,misspelled
+mbei,zolpidem,train,misspelled
+aamben,zolpidem,train,misspelled
+ambiien,zolpidem,train,misspelled
+mabien,zolpidem,train,misspelled
+mabienn,zolpidem,train,misspelled
+ambein,zolpidem,train,misspelled
+mbiencr,zolpidem,train,misspelled
+ammbien cr,zolpidem,validation,misspelled
+aiben cr,zolpidem,train,misspelled
+ambieenn cr,zolpidem,train,misspelled
+omlen cr,zolpidem,test,misspelled
+ambiien cr,zolpidem,test,misspelled
+aben ccr,zolpidem,train,misspelled
+ambbien cr,zolpidem,train,misspelled
+ambinn cr,zolpidem,train,misspelled
+tsiilnox,zolpidem,validation,misspelled
+stinlox,zolpidem,validation,misspelled
+stilnoo,zolpidem,test,misspelled
+tsilnox,zolpidem,train,misspelled
+tilnox,zolpidem,train,misspelled
+stilonx,zolpidem,train,misspelled
+sti1nox,zolpidem,train,misspelled
+stlnox,zolpidem,validation,misspelled
+sttilnox,zolpidem,train,misspelled
+anvalll,zolpidem,train,misspelled
+ssavnal,zolpidem,train,misspelled
+sannval,zolpidem,train,misspelled
+sanvl,zolpidem,train,misspelled
+saval,zolpidem,test,misspelled
+sannvaal,zolpidem,test,misspelled
+sanva,zolpidem,train,misspelled
+sanva1,zolpidem,test,misspelled
+anval,zolpidem,validation,misspelled
+zolpide mtartrate,zolpidem,train,misspelled
+zo1pidem trtrate,zolpidem,test,misspelled
+z0olpidcm tartrate,zolpidem,train,misspelled
+zolpidem tartrtae,zolpidem,test,misspelled
+zolpidem trtrae,zolpidem,test,misspelled
+zolpidme fartrate,zolpidem,train,misspelled
+zolpdem tartrattee,zolpidem,train,misspelled
+zzolpidem tartratc,zolpidem,train,misspelled
+0zlpidem artrate,zolpidem,train,misspelled
+золпдм,zolpidem,train,misspelled
+э0ппидем,zolpidem,train,misspelled
+золлипдем,zolpidem,train,misspelled
+золиедм,zolpidem,train,misspelled
+зоппидем,zolpidem,validation,misspelled
+зопидем,zolpidem,train,misspelled
+золпдим,zolpidem,test,misspelled
+ззолпдем,zolpidem,train,misspelled
+ззолпнндем,zolpidem,train,misspelled
+снвал,zolpidem,train,misspelled
+саанвал,zolpidem,train,misspelled
+санавл,zolpidem,validation,misspelled
+сава,zolpidem,validation,misspelled
+ссанвал,zolpidem,validation,misspelled
+снввал,zolpidem,train,misspelled
+санвап,zolpidem,test,misspelled
+саннвал,zolpidem,train,misspelled
+савнал,zolpidem,train,misspelled
+zolmitriptan,unknown,train,other drug
+zolmifriptan,unknown,train,other drug
+zomlitriptan,unknown,train,other drug
+bisoprolol,unknown,train,other drug
+iosprolol,unknown,train,other drug
+boiprolo1,unknown,train,other drug
+omeprazole,unknown,train,other drug
+oemparzole,unknown,train,other drug
+omcprazole,unknown,train,other drug
+mezim,unknown,train,other drug
+mczml,unknown,train,other drug
+mezimm,unknown,train,other drug
+furosemide,unknown,train,other drug
+furroesmide,unknown,train,other drug
+ffurosernide,unknown,train,other drug
+levonorgestrel,unknown,train,other drug
+lcv0n0rgestrel,unknown,train,other drug
+levonrgestrel,unknown,train,other drug
+постинор,unknown,train,other drug
+постионр,unknown,train,other drug
+псотинор,unknown,train,other drug
+ibuprofen,unknown,train,other drug
+biupprofen,unknown,train,other drug
+ubpofen,unknown,train,other drug
+ношпа,unknown,train,other drug
+н0шпа,unknown,train,other drug
+ношап,unknown,train,other drug
+ibuklin,unknown,train,other drug
+ivkliin,unknown,train,other drug
+biklin,unknown,train,other drug
+amlodipine,unknown,train,other drug
+amlodiipine,unknown,train,other drug
+amodipin,unknown,train,other drug
+cetirizine,unknown,train,other drug
+cetiriznc,unknown,train,other drug
+cefirizzine,unknown,train,other drug
+paroxetine,unknown,train,other drug
+praoxetine,unknown,train,other drug
+par0xetine,unknown,train,other drug
+флуоксетин,unknown,train,other drug
+флуосскетнн,unknown,train,other drug
+флокстнн,unknown,train,other drug
+amitriptyline,unknown,train,other drug
+aimtriptyllne,unknown,train,other drug
+aamiriptyline,unknown,train,other drug
+amoxiclav,unknown,train,other drug
+amoxclav,unknown,train,other drug
+aomxic1av,unknown,train,other drug
+atorvastatin,unknown,train,other drug
+aforvastatni,unknown,train,other drug
+atrovatsatin,unknown,train,other drug
+rifaximin,unknown,train,other drug
+rifaximn,unknown,train,other drug
+rifaxximln,unknown,train,other drug
+nurofen,unknown,train,other drug
+nroen,unknown,train,other drug
+nurofne,unknown,train,other drug
+ампициллин,unknown,train,other drug
+ампнциплин,unknown,train,other drug
+ампнциппин,unknown,train,other drug
+escitalopram,unknown,train,other drug
+escitalopra,unknown,train,other drug
+esitalopram,unknown,train,other drug
+venlafaxine,unknown,train,other drug
+vennnlafaxine,unknown,train,other drug
+venlafaxinc,unknown,train,other drug
+ciprofloxacin,unknown,train,other drug
+ciprofloxaccin,unknown,train,other drug
+clprfoloxacn,unknown,train,other drug
+clavulanate,unknown,train,other drug
+clavuolnote,unknown,train,other drug
+clavulanafe,unknown,train,other drug
+фолиевая кислота,unknown,train,other drug
+фолиеваая кислта,unknown,train,other drug
+фолевая кслоат,unknown,train,other drug
+zopiclone,unknown,train,other drug
+zopic1one,unknown,train,other drug
+zoipclooe,unknown,train,other drug
+утрожестан,unknown,train,other drug
+утрожеестан,unknown,train,other drug
+утрожесатн,unknown,train,other drug
+citalopram,unknown,train,other drug
+ictaolpram,unknown,train,other drug
+citaalopam,unknown,train,other drug
+metformin,unknown,train,other drug
+metf0rmni,unknown,train,other drug
+meetformmin,unknown,train,other drug
+augmentin,unknown,train,other drug
+aurnetin,unknown,train,other drug
+aaugmentin,unknown,train,other drug
+парацетамол,unknown,train,other drug
+парцетамол,unknown,train,other drug
+парацеетамол,unknown,train,other drug
+nospa,unknown,train,other drug
+nospo,unknown,train,other drug
+opso,unknown,train,other drug
+drotaverine,unknown,train,other drug
+dr0taverine,unknown,train,other drug
+drotvverine,unknown,train,other drug
+зопиклон,unknown,train,other drug
+ээопиклон,unknown,train,other drug
+зопиниклон,unknown,train,other drug
+zoledronic acid,unknown,train,other drug
+oledroniic  acid,unknown,train,other drug
+zolderoni caid,unknown,train,other drug
+clavulanic acid,unknown,validation,other drug
+clavulonic cadi,unknown,validation,other drug
+clavuulanic acdi,unknown,validation,other drug
+sertaconazole,unknown,validation,other drug
+srtac0nozole,unknown,validation,other drug
+sertaconolzoe,unknown,validation,other drug
+валериана,unknown,validation,other drug
+влаериана,unknown,validation,other drug
+валеарина,unknown,validation,other drug
+desogestrel,unknown,validation,other drug
+desogestre11,unknown,validation,other drug
+desoegstrel,unknown,validation,other drug
+рифабутин,unknown,validation,other drug
+рифбаутин,unknown,validation,other drug
+рифабутнн,unknown,validation,other drug
+levothyroxine,unknown,validation,other drug
+levothyroxlne,unknown,validation,other drug
+levohyroxine,unknown,validation,other drug
+омепразол,unknown,validation,other drug
+омперазолл,unknown,validation,other drug
+омепрзол,unknown,validation,other drug
+ampicillin,unknown,validation,other drug
+ampiclilin,unknown,validation,other drug
+ampiciln,unknown,validation,other drug
+пароксетин,unknown,validation,other drug
+пароксетти,unknown,validation,other drug
+парокстни,unknown,validation,other drug
+нурофен,unknown,validation,other drug
+нуурофен,unknown,validation,other drug
+нур00фен,unknown,validation,other drug
+zaleplon,unknown,validation,other drug
+zaelpon,unknown,validation,other drug
+aellpon,unknown,validation,other drug
+prednisolone,unknown,validation,other drug
+prcdnisolone,unknown,validation,other drug
+prednislone,unknown,validation,other drug
+азитромицин,unknown,validation,other drug
+азитромицнн,unknown,validation,other drug
+азитроицин,unknown,validation,other drug
+rifabutin,unknown,validation,other drug
+rifabutinn,unknown,validation,other drug
+rifbfin,unknown,validation,other drug
+sertindole,unknown,validation,other drug
+ssetrrindole,unknown,validation,other drug
+srtinidole,unknown,validation,other drug
+магний,unknown,validation,other drug
+магннй,unknown,validation,other drug
+магнний,unknown,validation,other drug
+doxycycline,unknown,validation,other drug
+doxyyccline,unknown,validation,other drug
+doxyycycline,unknown,validation,other drug
+loratadine,unknown,validation,other drug
+1oratadine,unknown,validation,other drug
+loataien,unknown,validation,other drug
+aspirin,unknown,test,other drug
+spin,unknown,test,other drug
+aspirn,unknown,test,other drug
+estradiol,unknown,test,other drug
+estradi0l,unknown,test,other drug
+estadiool,unknown,test,other drug
+мелатонин,unknown,test,other drug
+мелатоин,unknown,test,other drug
+мпеатонин,unknown,test,other drug
+дюфастон,unknown,test,other drug
+дюфсатон,unknown,test,other drug
+дюсатно,unknown,test,other drug
+цетрин,unknown,test,other drug
+цеттррнн,unknown,test,other drug
+етрин,unknown,test,other drug
+progesterone,unknown,test,other drug
+progester0ne,unknown,test,other drug
+progesteron,unknown,test,other drug
+diazepam,unknown,test,other drug
+diazpeam,unknown,test,other drug
+iazepamm,unknown,test,other drug
+azithromycin,unknown,test,other drug
+azitrhomycin,unknown,test,other drug
+aithromyci,unknown,test,other drug
+enalapril,unknown,test,other drug
+enaalapril,unknown,test,other drug
+enalpril,unknown,test,other drug
+ибупрофен,unknown,test,other drug
+ибупроофен,unknown,test,other drug
+ибупрофне,unknown,test,other drug
+warfarin,unknown,test,other drug
+wfarin,unknown,test,other drug
+worfarin,unknown,test,other drug
+rifapentine,unknown,test,other drug
+rifapenfinc,unknown,test,other drug
+rrifapcntine,unknown,test,other drug
+melatonin,unknown,test,other drug
+melatonn,unknown,test,other drug
+mleatonin,unknown,test,other drug
+fluoxetine,unknown,test,other drug
+fluxotinc,unknown,test,other drug
+f1u0xetine,unknown,test,other drug
+амоксиклав,unknown,test,other drug
+амоксиккпав,unknown,test,other drug
+аамоксиклав,unknown,test,other drug
+paracetamol,unknown,test,other drug
+paacetooml,unknown,test,other drug
+paracteamol,unknown,test,other drug
+insulin,unknown,test,other drug
+insullin,unknown,test,other drug
+insuulln,unknown,test,other drug
