@@ -8,7 +8,6 @@ from herpill.drugs import BY_ID, DRUGS
 from herpill.knn import KNNClassifier
 from herpill.matcher import match_name, match_product, match_text
 from herpill.rules import check_combination
-from herpill.signals import community, describe_pattern
 
 
 @pytest.fixture(autouse=True)
@@ -130,28 +129,6 @@ def test_question_count(ids):
 def test_unsafe_questions_are_dropped(monkeypatch):
     fake_ai(monkeypatch, {"questions": ["Should I stop taking rifampin?", "Can I double the dose?", "Is it ok?"]})
     assert functions.doctor_questions(["coc", "rifampin"])["mode"] == "database"
-
-
-def checkin(day, sleep, **more):
-    return {"started": "2026-12-01", "day": day, "sleep": sleep, "headaches": 1, "mood": 2, "cycle": False, **more}
-
-
-def test_pattern():
-    meds = [{"id": "sertraline", "started": "2026-12-01"}]
-    text = describe_pattern([checkin(3, 3), checkin(7, 1)], meds)["summary"]
-    assert "Sleep rated lower on day 7" in text and "Sertraline" in text
-    assert describe_pattern([checkin(3, 9), {"day": 3}, "x"], meds)["enough"] is False
-
-
-def test_pattern_blocks_causes(monkeypatch):
-    fake_ai(monkeypatch, {"summary": "Sertraline caused worse sleep."})
-    assert functions.pattern_summary([checkin(3, 3)], [])["mode"] == "database"
-
-
-def test_community_threshold():
-    assert community(["coc", "sertraline"])["shown"] is True
-    small = community(["coc", "zolpidem"])
-    assert small["shown"] is False and small["rows"] == [] and "reports" not in small
 
 
 # --- web ---

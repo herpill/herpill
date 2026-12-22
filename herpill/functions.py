@@ -1,4 +1,4 @@
-"""The four AI functions. Every answer passes a check in Python before a woman sees it.
+"""The three AI functions. Every answer passes a check in Python before a woman sees it.
 
 If AI is off, fails, or breaks a rule, the function returns a safe answer built
 from the database, with "mode": "database".
@@ -10,7 +10,6 @@ import re
 from . import ai, matcher, ocr
 from .drugs import BY_ID, Drug
 from .rules import check_combination
-from .signals import describe_pattern
 
 NO_STUDIES = ("We looked, and there are no sex-specific studies we can cite. "
               "That is not the same as no risk.")
@@ -22,21 +21,18 @@ ADVICE = re.compile(
     r"\b(stop|quit|skip|start|switch|avoid|increase|decrease|reduce|lower|raise|double|halve|change|adjust)\w*\s+"
     r"(taking|using|your|the|this|it|to)\b(?!\s+(effectiveness|absorption))"
     r"|\byou (have|suffer|should (take|not take|stop|use|switch))\b|\bdiagnos", re.I)
-CAUSE = re.compile(r"\b(caus\w*|because|due to|side effects?|result(s|ed)? (of|from|in)|led to|leads? to|"
-                   r"trigger\w*|make you|made you|thanks to|linked|associated|react\w*)\b", re.I)
 
 
 def numbers(text: str) -> set[str]:
     return set(re.findall(r"\d+(?:\.\d+)?", text))
 
 
-def is_safe(text, facts: str, *banned) -> bool:
-    """No forbidden wording and no number that is missing from the facts."""
+def is_safe(text, facts: str) -> bool:
+    """No treatment advice and no number that is missing from the facts."""
     if not isinstance(text, str) or not text.strip() or len(text) > 700:
         return False
-    for pattern in banned:
-        if pattern.search(text):
-            return False
+    if ADVICE.search(text):
+        return False
     return numbers(text) <= numbers(facts)
 
 
@@ -112,7 +108,7 @@ def explain_card(drug: Drug) -> dict:
         try:
             answer = ai.ask_json(EXPLAIN, f"Medicine: {drug.name}\nFacts: {facts}")
             for key, original in facts.items():
-                if is_safe(answer.get(key), original, ADVICE):
+                if is_safe(answer.get(key), original):
                     sections[key] = answer[key].strip()
                     rewritten += 1
         except ai.AIError:
@@ -163,29 +159,9 @@ def doctor_questions(ids: list[str]) -> dict:
         try:
             answer = ai.ask_json(QUESTIONS, "Flagged items:\n" + facts).get("questions")
             if isinstance(answer, list):
-                good = [q.strip() for q in answer if is_safe(q, facts, ADVICE) and q.strip().endswith("?")]
+                good = [q.strip() for q in answer if is_safe(q, facts) and q.strip().endswith("?")]
                 if len(good) >= 3:
                     return {"mode": "ai", "questions": good[:5]}
         except ai.AIError:
             pass
     return {"mode": "database", "questions": fallback}
-
-
-# ---------- 4. pattern-summary ----------
-
-PATTERN = """Rewrite these observations as a short neutral summary (at most 3 sentences), in the second person.
-Describe only what she reported. Never state or hint at a cause, never mention side effects, never suggest
-starting, stopping or changing a medicine, never comfort or alarm. Return ONLY JSON: {"summary": string}"""
-
-
-def pattern_summary(checkins, meds) -> dict:
-    """Python finds the pattern; the AI may only rephrase it. Her free text is never sent."""
-    facts = describe_pattern(checkins, meds)
-    if facts["enough"] and ai.configured():
-        try:
-            answer = ai.ask_json(PATTERN, facts["summary"]).get("summary")
-            if is_safe(answer, facts["summary"], ADVICE, CAUSE):
-                return {"mode": "ai", "summary": answer.strip(), "enough": True}
-        except ai.AIError:
-            pass
-    return {"mode": "database", **facts}

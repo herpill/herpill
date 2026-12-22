@@ -4,12 +4,9 @@
 
 const KEY = "herpill";
 const DISCLAIMER = "Information only, not medical advice. Talk to your doctor or pharmacist.";
-const EMPTY = { meds: [], wants: {}, checkins: [], consent: false };
+const EMPTY = { meds: [] };
 const SECTIONS = [["forWomen", "For women specifically"], ["contraceptive", "Interactions with your contraceptive"],
   ["pregnancy", "Pregnancy"], ["breastfeeding", "Breastfeeding"]];
-const QUESTIONS = [["sleep", "How did you sleep?", "moon", "Very poor", "Very good"],
-  ["headaches", "How strong were your headaches?", "brain", "None", "Very strong"],
-  ["mood", "How was your mood?", "smile", "Very low", "Very good"]];
 const FLAG_ICON = { none: "circle-check", discuss: "message-circle", important: "triangle-alert", "no-data": "circle-help" };
 
 let db = { drugs: [] };
@@ -21,9 +18,7 @@ const screen = document.getElementById("screen");
 function load() {
   try {
     const saved = JSON.parse(localStorage.getItem(KEY)) || {};
-    const next = { ...structuredClone(EMPTY), ...saved };
-    if (!Array.isArray(next.meds) || !Array.isArray(next.checkins)) return structuredClone(EMPTY);
-    return next;
+    return { meds: Array.isArray(saved.meds) ? saved.meds : [] };
   } catch { return structuredClone(EMPTY); }
 }
 function save() {
@@ -76,7 +71,7 @@ async function fill(selector, text, request, draw) {
 function addMed(id) {
   if (has(id)) return toast("This one is already on your list.");
   state.meds.push({ id, started: isoDay(new Date()) });
-  save(); toast(`${drugById(id).name} added. We'll check in on day 3 and day 7.`);
+  save(); toast(`${drugById(id).name} added.`);
   location.hash = "#/";
 }
 const flagCard = (f, extra = "") => `<div class="card flag ${f.level}"><div class="row">${badge(f.level, f.label)}${extra}</div>
@@ -111,7 +106,8 @@ function medsScreen() {
       <button class="icon-btn" data-remove="${d.id}" aria-label="Remove ${esc(d.name)} from the list">${icon("trash-2")}</button></div>`; }).join("")}
     <a class="btn main" href="#/combination">${icon("layers")}Check my combination</a>
     <a class="btn" href="#/summary">${icon("stethoscope")}Doctor summary</a>
-    <a class="btn quiet" href="#/scan">${icon("plus")}Add another medication</a>${footnote()}`;
+    <a class="btn quiet" href="#/scan">${icon("plus")}Add another medication</a>
+    <a class="card link-card" style="margin-top:20px" href="#/privacy">${icon("lock")}<h3 class="grow">How we protect your data</h3>${icon("chevron-right")}</a>${footnote()}`;
   screen.querySelectorAll("[data-remove]").forEach((b) => b.onclick = () => {
     const d = drugById(b.dataset.remove);
     if (!confirm(`Remove ${d.name} from this list? This only changes the list in the app.`)) return;
@@ -184,9 +180,7 @@ function drugScreen(id) {
   const labels = { none: "No significant interaction found", discuss: "Discuss with your doctor", important: "Important" };
   const section = ([key, title]) => {
     if (d.noDataFlags.includes(key)) {
-      const asked = state.wants[`${id}:${key}`];
-      return `<h2>${title}</h2><div class="card nodata"><h3>No data found</h3><p>${key === "forWomen" ? db.noStudies : db.noEntry}</p>
-        <button class="btn quiet" data-want="${key}">${icon("megaphone")}<span>${asked ? `Thank you. Asked ${asked}×` : "I want this studied"}</span></button></div>`;
+      return `<h2>${title}</h2><div class="card nodata"><h3>No data found</h3><p>${key === "forWomen" ? db.noStudies : db.noEntry}</p></div>`;
     }
     if (!facts[key].length) return "";
     return `<h2>${title}</h2><div class="card">${key === "contraceptive" && labels[ci.level] ? `<p>${badge(ci.level, labels[ci.level])}</p>` : ""}
@@ -197,12 +191,6 @@ function drugScreen(id) {
     ${db.ai ? `<div id="explain"><button class="btn">${icon("sparkles")}Explain in simple words</button></div>` : ""}
     ${SECTIONS.map(section).join("")}${has(id) ? "" : `<button class="btn main" id="add">${icon("plus")}Add to my meds</button>`}${footnote()}`;
   screen.querySelector("#add")?.addEventListener("click", () => addMed(id));
-  screen.querySelectorAll("[data-want]").forEach((b) => b.onclick = () => {
-    const key = `${id}:${b.dataset.want}`;
-    state.wants[key] = (state.wants[key] || 0) + 1; save();
-    b.querySelector("span").textContent = `Thank you. Asked ${state.wants[key]}×`;
-    toast("Thank you. Your request is counted on this device.");
-  });
   const explain = screen.querySelector("#explain button");
   if (explain) explain.onclick = () => fill("#explain", "Finding simpler words…", () => api("/functions/v1/explain-card", { id }), (box, data) => {
     if (data.mode !== "ai") { box.innerHTML = `<div class="card small">Simple words are not available right now. The facts below come straight from our database.</div>`; return; }
@@ -231,14 +219,15 @@ function combinationScreen() {
 
 // ---------- Doctor summary ----------
 function summaryScreen() {
-  if (!state.meds.length) { location.hash = "#/"; return; }
-  const notes = state.checkins.filter((c) => c.note);
+  if (!state.meds.length) {
+    screen.innerHTML = `<h1>Doctor summary</h1><div class="card">Add a medication first, and we will prepare one page for your doctor. <a href="#/scan">Add one</a></div>${footnote()}`;
+    return;
+  }
   screen.innerHTML = `<a class="back no-print" href="#/">${icon("chevron-left")}My Meds</a><h1>Doctor summary</h1>
     <p class="lead">Prepared with HerPill on ${pretty(new Date())}. This is not a diagnosis or treatment advice.</p>
     <button class="btn main no-print" id="print">${icon("printer")}Print / Save as PDF</button>
     <h2>My medications</h2><div class="card"><ul id="meds">${state.meds.map((m) => { const d = drugById(m.id); return `<li><b>${esc(d.name)}</b> (${esc(d.activeIngredient)}), added to the app ${pretty(plusDays(m.started, 0))}</li>`; }).join("")}</ul></div>
-    <h2>What the app flagged</h2><div id="flags"></div><h2>Questions for my doctor</h2><div id="questions"></div>
-    ${state.checkins.length ? `<h2>How I felt</h2><div id="pattern"></div>${notes.length ? `<div class="card"><h3>My own notes</h3><ul>${notes.map((c) => `<li>Day ${c.day}: ${esc(c.note)}</li>`).join("")}</ul></div>` : ""}` : ""}${footnote()}`;
+    <h2>What the app flagged</h2><div id="flags"></div><h2>Questions for my doctor</h2><div id="questions"></div>${footnote()}`;
   screen.querySelector("#print").onclick = () => window.print();
   fill("#flags", "Checking…", () => api("/api/check", { ids: ids() }), (box, data) => {
     // All pairs without data share one card, so that the summary fits on one page.
@@ -251,92 +240,26 @@ function summaryScreen() {
   fill("#questions", "Preparing questions…", () => api("/functions/v1/doctor-questions", { ids: ids() }), (box, data) => {
     box.innerHTML = `<div class="card">${data.questions.length ? `<ol>${data.questions.map((q) => `<li>${esc(q)}</li>`).join("")}</ol>` : "There are no flagged items to ask about."}</div>`;
   });
-  if (state.checkins.length) drawPattern();
-}
-const drawPattern = () => fill("#pattern", "Looking at your answers…", () => api("/functions/v1/pattern-summary", {
-  checkins: state.checkins.map(({ note, ...rest }) => rest), meds: state.meds }), (box, data) => {
-  box.innerHTML = `<div class="card"><p>${esc(data.summary)}</p><p class="small">This describes your answers only. It does not show what caused them.</p></div>`;
-});
-
-// ---------- Signal ----------
-// Medications added on the same day share one check-in.
-function schedule() {
-  const list = [];
-  for (const started of [...new Set(state.meds.map((m) => m.started))].sort())
-    for (const day of db.checkinDays) {
-      const due = plusDays(started, day);
-      list.push({ started, day, due, done: state.checkins.some((c) => c.started === started && c.day === day),
-        ready: isoDay(due) <= isoDay(new Date()), names: state.meds.filter((m) => m.started === started).map((m) => drugById(m.id).name).join(", ") });
-    }
-  return list;
-}
-function signalScreen() {
-  const plan = schedule();
-  const next = (day) => plan.find((c) => c.day === day && !c.done);
-  screen.innerHTML = `<h1>Signal</h1><p class="lead">Notice how you feel after starting a medication.</p>
-    ${plan.length ? `<h2>Check-ins</h2>${plan.map((c) => `<div class="card row"><span class="pill-icon">${icon(c.done ? "check" : "calendar-days")}</span><span class="grow"><h3>Day ${c.day}</h3><span class="small">${esc(c.names)}<br>${c.done ? "Done" : c.ready ? "Ready now" : pretty(c.due)}</span></span>
-      ${c.done || c.ready ? `<a href="#/checkin/${c.started}/${c.day}">${c.done ? "Edit" : "Start"}</a>` : ""}</div>`).join("")}
-      ${db.checkinDays.map((day) => next(day) && !next(day).ready ? `<a class="btn quiet" href="#/checkin/${next(day).started}/${day}">${icon("sparkles")}Simulate day ${day}</a>` : "").join("")}`
-      : `<div class="card">Add a medication first. We'll ask how you feel on day 3 and day 7. <a href="#/scan">Add one</a></div>`}
-    ${state.checkins.length ? `<h2>Your personal pattern</h2><div id="pattern"></div>` : ""}
-    <h2>Community</h2><div id="community"></div>
-    <a class="card link-card" href="#/privacy">${icon("lock")}<h3 class="grow">How we protect your data</h3>${icon("chevron-right")}</a>`;
-  if (state.checkins.length) drawPattern();
-  fill("#community", "Loading…", () => api("/api/community", { ids: ids() }), (box, data) => {
-    box.innerHTML = `<div class="card"><div class="row" style="align-items:flex-start"><h3 class="grow">Women with a similar combination</h3><span class="badge demo">DEMO DATA</span></div>
-      ${data.title ? `<p class="small">${esc(data.title)}</p>` : ""}<p style="color:#8a5200;font-weight:600">Hypothesis for researchers, not a conclusion</p>
-      ${data.shown ? data.rows.map((r) => `<div class="row"><span class="grow">${esc(r.label)}</span><b>${r.percent}%</b></div><div class="bar"><i style="width:${r.percent}%"></i></div>`).join("") + `<p class="small">Based on ${data.reports} invented reports. These numbers do not show that any medication causes anything.</p>`
-        : `<p>There are not enough similar reports to show yet.</p>`}
-      <p class="small">Results are shown only when ${data.minReports}+ similar reports exist, so that no one can be singled out.</p>
-      <label class="switch">Share my anonymized answers<input type="checkbox" role="switch" id="consent" ${state.consent ? "checked" : ""}></label>
-      <p class="small">Off by default. In this demo version nothing is sent: we only remember your choice.</p></div>`;
-    box.querySelector("#consent").onchange = (e) => { state.consent = e.target.checked; save(); };
-  });
-}
-function checkinScreen(started, dayText) {
-  const day = Number(dayText), item = schedule().find((c) => c.started === started && c.day === day);
-  if (!item) { location.hash = "#/signal"; return; }
-  const old = state.checkins.find((c) => c.started === started && c.day === day) || {};
-  screen.innerHTML = `<a class="back" href="#/signal">${icon("chevron-left")}Signal</a><h1>Day ${day} check-in</h1><p class="lead">${item.ready ? "" : "Simulated for the demo. "}${esc(item.names)}</p><form>
-    ${QUESTIONS.map(([key, title, ic, low, high]) => `<fieldset class="card"><legend>${icon(ic)}${title}</legend><div class="scale">${[0, 1, 2, 3, 4].map((n) => `<label><input type="radio" name="${key}" value="${n}" required ${old[key] === n ? "checked" : ""}>${n}</label>`).join("")}</div><div class="ends"><span>${low}</span><span>${high}</span></div></fieldset>`).join("")}
-    <fieldset class="card"><legend>${icon("calendar-days")}Any changes in your cycle?</legend><div class="scale">${[["yes", "Yes", true], ["no", "No", false]].map(([v, t, b]) => `<label><input type="radio" name="cycle" value="${v}" required ${old.cycle === b ? "checked" : ""}>${t}</label>`).join("")}</div></fieldset>
-    <label class="card" style="display:block"><h3>Anything else? (optional)</h3><p class="small">Stays on this device and appears in your doctor summary.</p><textarea class="field" name="note" rows="3" maxlength="300">${esc(old.note)}</textarea></label>
-    <button class="btn main">Save check-in</button></form><p class="footnote">${icon("info")}<span>If you feel seriously unwell, contact a doctor or emergency services now. HerPill does not monitor your answers.</span></p>`;
-  screen.querySelector("form").onsubmit = (event) => {
-    event.preventDefault();
-    const f = new FormData(event.target);
-    state.checkins = state.checkins.filter((c) => !(c.started === started && c.day === day));
-    state.checkins.push({ started, day, sleep: +f.get("sleep"), headaches: +f.get("headaches"), mood: +f.get("mood"), cycle: f.get("cycle") === "yes", note: f.get("note").trim() });
-    save(); toast("Saved on this device."); location.hash = "#/signal";
-  };
 }
 
-// ---------- Alerts and privacy ----------
-function alertsScreen() {
-  const rule = drugById("zolpidem").forWomen[0];
-  screen.innerHTML = `<h1>Alerts</h1><p class="lead">Safety news that matters for women.</p><div class="card flag discuss"><span class="badge demo">Sample alert</span>
-    <h3>Zolpidem: lower starting doses for women</h3><p>${esc(rule.text)}</p>${source(rule.source)}
-    <p class="small" style="margin-top:12px">If you take it, talk to your doctor before you change anything.</p><a class="btn" href="#/drug/zolpidem">Open the zolpidem card</a></div>${footnote()}`;
-}
+// ---------- Privacy ----------
 function privacyScreen() {
   const item = (ic, title, text) => `<div class="card"><div class="row">${icon(ic)}<h3>${title}</h3></div><p style="margin-top:8px">${text}</p></div>`;
-  screen.innerHTML = `<a class="back" href="#/signal">${icon("chevron-left")}Signal</a><h1>Your privacy</h1><p class="lead">Contraception, pregnancy and your cycle are sensitive. Here is what happens to this data.</p>
-    ${item("lock", "It stays on your device", "Your medications, answers and notes are saved in this browser. There is no account. Anyone who can open this browser can see them.")}
-    ${item("sparkles", "What leaves your device", `To check a list, the app sends medication names and scale answers to the HerPill server. The server does not save them. ${db.ai ? "An AI service receives package photos, medication names and scale answers, without your name." : "The AI service is not connected in this version."} Your free-text notes are never sent.`)}
-    ${item("shield-check", "Sharing is your choice", "Sharing anonymized answers is off until you turn it on, and you can turn it off at any time. This demo version does not send them anywhere.")}
-    ${item("users", "Anonymization", "Community results would never include names or exact dates, and a group appears only when it has 30 or more similar reports.")}
+  screen.innerHTML = `<a class="back" href="#/">${icon("chevron-left")}My Meds</a><h1>Your privacy</h1><p class="lead">What you take is sensitive. Here is what happens to this data.</p>
+    ${item("lock", "It stays on your device", "Your medication list is saved in this browser. There is no account. Anyone who can open this browser can see it.")}
+    ${item("sparkles", "What leaves your device", `To check a list, the app sends medication names to the HerPill server. The server does not save them. ${db.ai ? "An AI service receives package photos and medication names, without your name." : "The AI service is not connected in this version."}`)}
     ${item("heart", "We do not sell individual data", "Not to advertisers, insurers, employers or anyone else.")}
     <button class="btn quiet" id="wipe">${icon("trash-2")}Delete all my data from this device</button>`;
   screen.querySelector("#wipe").onclick = () => {
-    if (!confirm("Delete your list, answers and notes from this device? This cannot be undone.")) return;
+    if (!confirm("Delete your list from this device? This cannot be undone.")) return;
     try { localStorage.removeItem(KEY); } catch { /* storage is closed, nothing is saved there */ }
     state = structuredClone(EMPTY); toast("Everything is deleted."); location.hash = "#/";
   };
 }
 
 // ---------- navigation ----------
-const ROUTES = { "": [medsScreen, "meds"], scan: [scanScreen, "scan"], signal: [signalScreen, "signal"], alerts: [alertsScreen, "alerts"], drug: [drugScreen, "meds"],
-  combination: [combinationScreen, "meds"], summary: [summaryScreen, "meds"], privacy: [privacyScreen, "signal"], checkin: [checkinScreen, "signal"] };
+const ROUTES = { "": [medsScreen, "meds"], scan: [scanScreen, "scan"], drug: [drugScreen, "meds"],
+  combination: [combinationScreen, "meds"], summary: [summaryScreen, "summary"], privacy: [privacyScreen, "meds"] };
 function route() {
   visit++;
   const [name, ...params] = location.hash.replace(/^#\/?/, "").split("/");
@@ -354,6 +277,7 @@ async function start() {
     screen.querySelector("button").onclick = start; return;
   }
   state.meds = state.meds.filter((m) => m && drugById(m.id));
+  if (state.meds.length) save();          // also clears fields left by older versions
   addEventListener("hashchange", () => { route(); screen.focus({ preventScroll: true }); });
   route();
 }

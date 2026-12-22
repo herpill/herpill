@@ -8,7 +8,7 @@ from flask import Flask, jsonify, render_template, request
 from PIL import Image, ImageOps, UnidentifiedImageError
 from werkzeug.exceptions import HTTPException
 
-from . import ai, functions, matcher, ocr, signals
+from . import ai, functions, matcher, ocr
 from .drugs import BY_ID, DRUGS
 from .rules import check_combination, clean_ids
 
@@ -65,7 +65,7 @@ def create_app() -> Flask:
 
     @app.get("/api/drugs")
     def drugs():
-        return jsonify(drugs=[d.to_dict() for d in DRUGS], checkinDays=signals.CHECKIN_DAYS,
+        return jsonify(drugs=[d.to_dict() for d in DRUGS],
                        noStudies=functions.NO_STUDIES, noEntry=functions.NO_ENTRY,
                        ai=ai.configured(), ocr=ocr.available())
 
@@ -76,10 +76,6 @@ def create_app() -> Flask:
     @app.post("/api/match-name")
     def match_name():
         return jsonify(matcher.match_name(str(body().get("text", ""))[:80]))
-
-    @app.post("/api/community")
-    def community():
-        return jsonify(signals.community(body().get("ids")))
 
     @app.post("/functions/v1/identify-medication")
     def identify():
@@ -107,10 +103,5 @@ def create_app() -> Flask:
     @app.post("/functions/v1/doctor-questions")
     def questions():
         return jsonify(functions.doctor_questions(clean_ids(body().get("ids"))))
-
-    @app.post("/functions/v1/pattern-summary")
-    def pattern():
-        data = body()
-        return jsonify(functions.pattern_summary(data.get("checkins"), data.get("meds")))
 
     return app
