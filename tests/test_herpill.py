@@ -202,3 +202,15 @@ def test_gateway_answers(monkeypatch, status, content, ok):
     else:
         with pytest.raises(ai.AIError):
             ai.ask_json("s", "u")
+
+
+def test_console_demo(monkeypatch, capsys):
+    import demo
+    answers = iter(["abc", "9", "1", "Rifadln", "1", "ibuprofen", "1", "xx",
+                    "2", "1", "1", "4", "0", "2", "0", "3", "0"])
+    monkeypatch.setattr("builtins.input", lambda question: next(answers))
+    demo.main()
+    text = capsys.readouterr().out
+    for part in ("целое число", "от 0 до 3", "Ответ модели: Rifampin", "нет в нашей базе", "Слишком короткое",
+                 "уже в списке", "!!! ВАЖНО", "Проверять нечего", "Обучили на", "До свидания"):
+        assert part in text

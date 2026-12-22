@@ -21,6 +21,19 @@ python app.py                    # откройте http://127.0.0.1:5000
 
 Чтобы фото читалось без ключа ИИ, установите Tesseract: `brew install tesseract` (macOS), `sudo apt install tesseract-ocr` (Linux) или [установщик для Windows](https://github.com/UB-Mannheim/tesseract/wiki). Для русских упаковок добавьте язык `rus`.
 
+Консольная версия для защиты, без браузера: `python demo.py`
+
+## Темы программы
+
+| Тема | Где смотреть |
+|---|---|
+| KNN (классификация) | `herpill/knn.py`; `demo.py`, пункт меню 1 |
+| Как модель обучается | `ml/train.py`; `demo.py`, пункт меню 3 |
+| `if / elif / else` | `check_list` в `demo.py`, `spoil` в `ml/make_dataset.py` |
+| `for` | `check_combination` в `herpill/rules.py`: число пар известно |
+| `while` | `ask_number` в `demo.py`: неизвестно, сколько раз ошибётся пользователь |
+| Списки, ввод и вывод | `demo.py`: `chosen`, `input()`, `print()`, чтение CSV |
+
 ## Подключение ИИ
 
 Без ключа всё работает: фото читает Tesseract, тексты берутся из базы, вопросы врачу собираются по шаблону. Чтобы включить ИИ, скопируйте `.env.example` в `.env` и впишите `AI_API_KEY`.
@@ -62,7 +75,7 @@ KNN узнаёт названия с ошибками («Amoxicilin», «Rifadln
 ```bash
 python -m ml.make_dataset    # создать data/drug_names.csv
 python -m ml.train           # выбрать k и порог, посчитать результат
-python -m pytest             # 41 тест
+python -m pytest             # 42 теста
 ```
 
 ## Ограничения
